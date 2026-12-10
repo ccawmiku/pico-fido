@@ -650,9 +650,13 @@ bool check_user_presence_for_credential(bool require_button) {
 #endif
 }
 
-void fido_led_3_blinks(void) {
+void fido_show_success(bool button_pressed) {
 #ifndef ENABLE_EMULATION
-    led_blink_n_times(3, LED_COLOR_GREEN, 100, 100);
+    if (!led_show_fido_success() && !button_pressed) {
+        led_blink_n_times(3, LED_COLOR_GREEN, 100, 100);
+    }
+#else
+    (void)button_pressed;
 #endif
 }
 

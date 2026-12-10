@@ -921,11 +921,7 @@ err:
         }
         return error;
     }
-#ifndef ENABLE_EMULATION
-    if (!button_pressed) {
-        fido_led_3_blinks();
-    }
-#endif
+    fido_show_success(button_pressed);
     res_APDU_size = (uint16_t)resp_size;
     return 0;
 }

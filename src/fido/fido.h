@@ -129,7 +129,7 @@ extern const known_app_t *find_app_by_rp_id_hash(const uint8_t *rp_id_hash);
 
 bool check_user_presence(void);
 bool check_user_presence_for_credential(bool require_button);
-void fido_led_3_blinks(void);
+void fido_show_success(bool button_pressed);
 int fido_process_apdu(void);
 int cmd_register(void);
 int cmd_authenticate(void);

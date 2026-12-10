@@ -117,5 +117,6 @@ int cmd_authenticate(void) {
         return SW_EXEC_ERROR();
     }
     res_APDU_size = 1 + 4 + (uint16_t)olen;
+    fido_show_success(true);
     return SW_OK();
 }

@@ -107,6 +107,15 @@ After running `make`, the binary file `pico_fido.uf2` will be generated. To load
 4. A blinking LED will indicate that the device is ready to work.
 
 ## Led blink
+
+On ESP32-S3 with a WS2812, the LED cycles through a rainbow for 2 seconds at startup. It then stays off until user presence is requested or a FIDO registration or authentication succeeds.
+
+* Waiting for a button press: yellow, 100 ms on and 100 ms off.
+* Successful registration or authentication: solid green for 500 ms, then off.
+* Peak brightness: 31 out of 255 per color channel (one eighth of the original maximum, rounded down).
+
+Other board and LED configurations use the upstream behavior below.
+
 Pico FIDO uses the led to indicate the current status. Four states are available:
 ### Press to confirm
 The Led is almost on all the time. It goes off for 100 miliseconds every second.

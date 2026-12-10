@@ -116,6 +116,7 @@ int cmd_register(void) {
         return SW_EXEC_ERROR();
     }
     res_APDU_size = sizeof(CTAP_REGISTER_RESP) - sizeof(resp->keyHandleCertSig) + KEY_HANDLE_LEN + ef_certdev_size + (uint16_t)olen;
+    fido_show_success(true);
     return SW_OK();
 }
 
