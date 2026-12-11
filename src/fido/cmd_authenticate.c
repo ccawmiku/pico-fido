@@ -88,5 +88,6 @@ int cmd_authenticate(void) {
     ctr++;
     file_put_data(ef_counter, (uint8_t *) &ctr, sizeof(ctr));
     low_flash_available();
+    led_show_fido_success();
     return SW_OK();
 }

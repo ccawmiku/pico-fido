@@ -770,6 +770,9 @@ err:
         }
         return error;
     }
+    if (flags & (FIDO2_AUT_FLAG_UP | FIDO2_AUT_FLAG_UV)) {
+        led_show_fido_success();
+    }
     res_APDU_size = (uint16_t)resp_size;
     return 0;
 }
